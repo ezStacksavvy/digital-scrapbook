@@ -140,6 +140,9 @@ frontend:
         - working: false
           agent: "testing"
           comment: "❌ Photo filter has incorrect behavior - Test Note card remains visible when Photo filter is applied, should be hidden. Filter logic needs to be fixed in the filteredMemories function."
+        - working: false
+          agent: "testing"
+          comment: "❌ RETESTED: Photo filter still has incorrect behavior. Successfully added 'Test Note 2' and confirmed it appears in grid. However, when Photo filter is applied, the note-type memory 'Test Note 2' remains visible when it should be hidden. Note filter works correctly showing note-type memories. Issue is in filteredMemories function around lines 409-415 in App.jsx."
 
 metadata:
   created_by: "testing_agent"
