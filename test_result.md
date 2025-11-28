@@ -159,3 +159,5 @@ test_plan:
 agent_communication:
     - agent: "testing"
       message: "Digital Scrapbook app testing completed. Most functionality works correctly including: floating + button, Add Memory dialog, form inputs, saving memories, and Note filter. However, Photo filter has incorrect behavior - it should hide note-type memories but currently shows all memories. The issue is likely in the filteredMemories function around line 409-415 in App.jsx. All other core functionality is working as expected."
+    - agent: "testing"
+      message: "RETESTING COMPLETED: Confirmed Photo filter bug persists. Successfully executed full test flow: 1) Added 'Test Note 2' via dialog ✅ 2) Memory appears in grid ✅ 3) Photo filter applied but note-type memory still visible ❌ 4) Note filter works correctly ✅. The filteredMemories function (lines 409-415) needs to be fixed to properly filter by memory type. All other functionality working correctly."
