@@ -494,10 +494,10 @@ export default function App() {
           <button
             key={type}
             data-testid={`mobile-filter-${type}`}
-            onClick={() => setFilter(type)}
+            onClick={() => handleFilterChange(type)}
             className={cn(
-              "px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border",
-              filter === type 
+              "px-4 py-1.5 rounded-full text-sm font-medium whitespace-nowrap transition-all border cursor-pointer",
+              activeFilter === type 
                 ? "bg-primary text-white border-primary" 
                 : "bg-white text-muted-foreground border-border"
             )}
