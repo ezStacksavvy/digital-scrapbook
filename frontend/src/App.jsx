@@ -386,10 +386,15 @@ const AddMemoryDialog = ({ isOpen, onClose, onAdd }) => {
 
 export default function App() {
   const [memories, setMemories] = useState(INITIAL_MEMORIES);
-  const [filter, setFilter] = useState('all');
+  const [activeFilter, setActiveFilter] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [currentUser, setCurrentUser] = useState('Alex'); // Mock user toggle
+
+  const handleFilterChange = (newFilter) => {
+    console.log("Changing filter to:", newFilter);
+    setActiveFilter(newFilter);
+  };
 
   const handleAddMemory = (newMemory) => {
     const memoryWithId = {
@@ -407,7 +412,7 @@ export default function App() {
   };
 
   const filteredMemories = memories.filter(memory => {
-    const matchesType = filter === 'all' || memory.type === filter;
+    const matchesType = activeFilter === 'all' || memory.type === activeFilter;
     const matchesSearch = memory.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
                           (memory.note && memory.note.toLowerCase().includes(searchQuery.toLowerCase())) ||
                           (memory.content && typeof memory.content === 'string' && memory.content.toLowerCase().includes(searchQuery.toLowerCase()));
