@@ -441,6 +441,7 @@ export default function App() {
               {['all', 'photo', 'note', 'voice'].map((type) => (
                 <button
                   key={type}
+                  data-testid={`filter-${type}`}
                   onClick={() => setFilter(type)}
                   className={cn(
                     "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 capitalize",
