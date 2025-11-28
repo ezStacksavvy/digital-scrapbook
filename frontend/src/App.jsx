@@ -451,10 +451,10 @@ export default function App() {
                 <button
                   key={type}
                   data-testid={`filter-${type}`}
-                  onClick={() => setFilter(type)}
+                  onClick={() => handleFilterChange(type)}
                   className={cn(
-                    "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 capitalize",
-                    filter === type 
+                    "px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-200 capitalize cursor-pointer",
+                    activeFilter === type 
                       ? "bg-white text-primary shadow-sm" 
                       : "text-muted-foreground hover:text-foreground hover:bg-white/50"
                   )}
