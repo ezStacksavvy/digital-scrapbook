@@ -435,7 +435,7 @@ export default function App() {
           <div className="flex items-center gap-2">
       {/* Debug Info */}
       <div id="debug-info" className="fixed bottom-0 left-0 bg-black/80 text-white p-2 text-xs z-[100] pointer-events-none opacity-50">
-        Filter: {filter} | Count: {filteredMemories.length} | Types: {filteredMemories.map(m => m.type).join(', ')}
+        Filter: {activeFilter} | Count: {filteredMemories.length} | Types: {filteredMemories.map(m => m.type).join(', ')}
       </div>
             <div className="bg-primary/10 p-2 rounded-full">
               <Heart className="w-6 h-6 text-primary fill-primary animate-pulse" />
