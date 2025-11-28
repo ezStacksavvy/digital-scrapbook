@@ -133,7 +133,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/App.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: false
     status_history:
@@ -143,6 +143,9 @@ frontend:
         - working: false
           agent: "testing"
           comment: "❌ RETESTED: Photo filter still has incorrect behavior. Successfully added 'Test Note 2' and confirmed it appears in grid. However, when Photo filter is applied, the note-type memory 'Test Note 2' remains visible when it should be hidden. Note filter works correctly showing note-type memories. Issue is in filteredMemories function around lines 409-415 in App.jsx."
+        - working: false
+          agent: "testing"
+          comment: "❌ RETEST CONFIRMED: Photo filter bug persists. Successfully added 'Test Note 3' ✅, clicked Photo filter ✅, but debug info shows 'Filter: all | Count: 5 | Types: note, photo, note, voice, photo' indicating filter is not actually changing from 'all' to 'photo'. All memories remain visible including note-type 'Test Note 3' which should be hidden. The filter state is not updating correctly when Photo filter button is clicked."
 
 metadata:
   created_by: "testing_agent"
