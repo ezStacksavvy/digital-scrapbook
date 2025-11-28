@@ -2,114 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Nunito:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap');
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+@layer base {
+  :root {
+    /* Romantic Scrapbook Theme */
+    
+    /* Background: Soft Cream/Milk */
+    --background: 60 30% 98%;
+    /* Foreground: Warm Charcoal/Deep Brownish-Purple */
+    --foreground: 320 10% 25%;
+
+    /* Card: White with a hint of warmth */
+    --card: 0 0% 100%;
+    --card-foreground: 320 10% 25%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 320 10% 25%;
+
+    /* Primary: Deep Rose - for buttons and active states */
+    --primary: 340 60% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Soft Peach - for highlights and secondary actions */
+    --secondary: 39 90% 85%;
+    --secondary-foreground: 320 10% 25%;
+
+    /* Muted: Light warm grey */
+    --muted: 30 20% 94%;
+    --muted-foreground: 320 5% 45%;
+
+    /* Accent: Lavender - for special touches */
+    --accent: 250 60% 92%;
+    --accent-foreground: 320 10% 25%;
+
+    /* Destructive: Soft Red */
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Border: Very light pinkish grey */
+    --border: 340 20% 90%;
+    --input: 340 20% 90%;
+    --ring: 340 60% 60%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Dark Mode: Deep Plum/Midnight Romance */
+    --background: 260 20% 10%;
+    --foreground: 300 10% 90%;
+
+    --card: 260 20% 15%;
+    --card-foreground: 300 10% 90%;
+
+    --popover: 260 20% 15%;
+    --popover-foreground: 300 10% 90%;
+
+    --primary: 340 60% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 20% 25%;
+    --secondary-foreground: 300 10% 90%;
+
+    --muted: 260 20% 20%;
+    --muted-foreground: 300 5% 60%;
+
+    --accent: 260 30% 25%;
+    --accent-foreground: 300 10% 90%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 260 20% 25%;
+    --input: 260 20% 25%;
+    --ring: 340 60% 60%;
+  }
 }
 
 @layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
-        --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
-        --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
-    }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    background-image: radial-gradient(hsla(340, 60%, 60%, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
 }
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
-}
-
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
-
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
-    }
+/* Custom Utilities for Scrapbook Feel */
+@layer utilities {
+  .font-hand {
+    font-family: 'Dancing Script', cursive;
+  }
+  
+  .rotate-random-1 {
+    transform: rotate(-1deg);
+  }
+  .rotate-random-2 {
+    transform: rotate(1deg);
+  }
+  .rotate-random-3 {
+    transform: rotate(-2deg);
+  }
+  
+  .shadow-soft {
+    box-shadow: 0 10px 30px -10px hsla(340, 60%, 60%, 0.15);
+  }
+  
+  .tape-effect {
+    position: relative;
+  }
+  .tape-effect::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-2deg);
+    width: 80px;
+    height: 25px;
+    background-color: hsla(39, 90%, 85%, 0.6);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    z-index: 10;
+    backdrop-filter: blur(2px);
+  }
 }
