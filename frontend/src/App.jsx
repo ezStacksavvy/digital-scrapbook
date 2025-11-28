@@ -429,7 +429,7 @@ export default function App() {
         <div className="container mx-auto px-4 h-20 flex items-center justify-between">
           <div className="flex items-center gap-2">
       {/* Debug Info */}
-      <div className="fixed bottom-0 left-0 bg-black/80 text-white p-2 text-xs z-[100] pointer-events-none opacity-50">
+      <div id="debug-info" className="fixed bottom-0 left-0 bg-black/80 text-white p-2 text-xs z-[100] pointer-events-none opacity-50">
         Filter: {filter} | Count: {filteredMemories.length} | Types: {filteredMemories.map(m => m.type).join(', ')}
       </div>
             <div className="bg-primary/10 p-2 rounded-full">
